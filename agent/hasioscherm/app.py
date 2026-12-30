@@ -426,7 +426,7 @@ class App:
             "entity_category": "diagnostic", "device_class": "timestamp",
         })
         disc("image", "screenshot", {
-            "name": "Screenshot", "image_topic": f"{b}/screenshot", "content_type": "image/jpeg",
+            "name": "Screenshot", "image_topic": f"{b}/screenshot", "content_type": "image/png",
         })
         disc("update", "software", {
             "name": "Software", "state_topic": f"{b}/update", "command_topic": f"{b}/update/set",

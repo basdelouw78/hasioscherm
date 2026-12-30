@@ -93,7 +93,8 @@ class Kiosk:
 
     def screenshot(self) -> bytes | None:
         try:
-            r = self._as_kiosk(["grim", "-t", "jpeg", "-q", "70", "-"], capture_output=True)
+            # grim in Debian is zonder jpeg-ondersteuning gebouwd ("jpeg support disabled"), dus png
+            r = self._as_kiosk(["grim", "-t", "png", "-l", "3", "-"], capture_output=True)
             if r.returncode == 0 and r.stdout:
                 return r.stdout
             log.warning("Screenshot mislukt: %s", r.stderr.decode(errors="ignore").strip())
